@@ -1,0 +1,155 @@
+
+/* General */
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+    color: #252b35;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #171d2b;
+}
+
+.navbar-brand {
+    font-size: 23px;
+}
+
+/* Statistics */
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    border-bottom: 4px solid #e7a93b;
+}
+
+.stat-card h6 {
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    color: #e09b22;
+    font-weight: bold;
+}
+
+/* Form */
+.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.form-card h3 {
+    color: #171d2b;
+    font-weight: bold;
+}
+
+.form-control,
+.form-select {
+    padding: 11px;
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #e7a93b;
+    box-shadow: 0 0 0 0.2rem rgba(231,169,59,0.2);
+}
+
+.btn-primary {
+    background-color: #171d2b;
+    border-color: #171d2b;
+    padding: 12px;
+}
+
+.btn-primary:hover {
+    background-color: #e09b22;
+    border-color: #e09b22;
+}
+
+/* Errors */
+.error {
+    color: #dc3545;
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+/* Movie Cards */
+.movie-card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 20px rgba(0,0,0,0.12);
+}
+
+.movie-card h5 {
+    font-weight: bold;
+    color: #171d2b;
+    overflow-wrap: anywhere;
+}
+
+.movie-card .genre {
+    display: inline-block;
+    background: #fff0d1;
+    color: #9b6500;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.movie-card .rating {
+    color: #e7a52d;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.watched-label {
+    color: #198754;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.not-watched-label {
+    color: #dc3545;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Footer */
+footer {
+    background: #171d2b;
+    color: white;
+    margin-top: 60px;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .form-card {
+        padding: 20px;
+    }
+
+    .navbar-brand {
+        font-size: 19px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+}

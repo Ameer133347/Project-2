@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Watchlist</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                🎬 Movie Watchlist
+            </a>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <div class="text-center mb-5">
+            <h1 class="fw-bold">My Movie Collection</h1>
+            <p class="text-muted">
+                Keep track of your favorite movies.
+            </p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <h6>Total Movies</h6>
+                    <h2 id="totalMovies">0</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <h6>Watched Movies</h6>
+                    <h2 id="watchedMovies">0</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <h6>Average Rating</h6>
+                    <h2 id="averageRating">0.0 ⭐</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Add Movie Form -->
+        <div class="form-card mb-5">
+
+            <h3 class="mb-4">➕ Add a Movie</h3>
+
+            <form id="movieForm" novalidate>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label for="title" class="form-label">
+                            Movie Title
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="title"
+                            placeholder="Enter movie title"
+                        >
+
+                        <small class="error" id="titleError"></small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="genre" class="form-label">
+                            Genre
+                        </label>
+
+                        <select class="form-select" id="genre">
+                            <option value="">Choose genre</option>
+                            <option value="Action">Action</option>
+                            <option value="Comedy">Comedy</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Thriller">Thriller</option>
+                            <option value="Animation">Animation</option>
+                            <option value="Adventure">Adventure</option>
+                        </select>
+
+                        <small class="error" id="genreError"></small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="year" class="form-label">
+                            Release Year
+                        </label>
+
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="year"
+                            placeholder="e.g. 2024"
+                        >
+
+                        <small class="error" id="yearError"></small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="rating" class="form-label">
+                            Rating
+                        </label>
+
+                        <select class="form-select" id="rating">
+                            <option value="">Choose rating</option>
+                            <option value="1">1 ⭐</option>
+                            <option value="2">2 ⭐</option>
+                            <option value="3">3 ⭐</option>
+                            <option value="4">4 ⭐</option>
+                            <option value="5">5 ⭐</option>
+                        </select>
+
+                        <small class="error" id="ratingError"></small>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary w-100">
+                            Add Movie
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-5">
+                <input
+                    type="text"
+                    class="form-control"
+                    id="searchInput"
+                    placeholder="🔍 Search by movie title..."
+                >
+            </div>
+
+            <div class="col-md-3">
+                <select class="form-select" id="filterGenre">
+                    <option value="">All Genres</option>
+                    <option value="Action">Action</option>
+                    <option value="Comedy">Comedy</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Sci-Fi">Sci-Fi</option>
+                    <option value="Thriller">Thriller</option>
+                    <option value="Animation">Animation</option>
+                    <option value="Adventure">Adventure</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <select class="form-select" id="sortMovies">
+                    <option value="default">Sort Movies</option>
+                    <option value="rating">Highest Rating</option>
+                    <option value="year">Newest Year</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- Random Movie -->
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h3>Your Movies</h3>
+
+            <button class="btn btn-warning" id="randomBtn">
+                🎲 What should I watch tonight?
+            </button>
+        </div>
+
+        <p id="randomResult" class="text-success fw-bold"></p>
+
+        <!-- Movies Grid -->
+        <div class="row g-4" id="moviesContainer"></div>
+
+        <p id="emptyMessage" class="text-center text-muted mt-4">
+            No movies found. Add your first movie!
+        </p>
+
+    </main>
+
+    <footer class="text-center py-4">
+        <p class="mb-0">© 2026 Movie Watchlist | All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
